@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Battle Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>🧠 BRAIN BATTLE</h1>
+    <p>Мэдлэгийн багийн тэмцээн</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Багууд -->
+    <section class="section">
+      <h2>👥 Тэмцээнд оролцож буй багууд</h2>
+      <div id="teamContainer" class="team-grid"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="section quiz-section">
+      <div class="quiz-top">
+        <h2>⚡ Асуулт хариулт</h2>
+        <span id="questionNumber">1 / 10</span>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <p id="questionCategory" class="category"></p>
+      <h3 id="questionText">Асуулт ачаалж байна...</h3>
+
+      <label for="teamSelect">Хариулах баг сонгох:</label>
+      <select id="teamSelect"></select>
+
+      <div id="options" class="options"></div>
+
+      <p id="answerResult" class="answer-result"></p>
+
+      <button id="nextButton" class="main-btn" onclick="nextQuestion()">
+        Дараагийн асуулт →
+      </button>
+    </section>
+
+    <!-- Ranking -->
+    <section class="section">
+      <h2>🏆 FINAL RANKING</h2>
+      <div id="rankingContainer"></div>
+
+      <button class="winner-btn" onclick="showWinner()">
+        🎉 Ялагчийг тодруулах
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Winner modal -->
+  <div id="winnerModal" class="modal">
+    <div class="winner-box">
+      <button class="close-btn" onclick="closeWinner()">✕</button>
+      <div class="trophy">🏆</div>
+      <p class="winner-label">BRAIN BATTLE CHAMPION</p>
+      <h1 id="winnerName"></h1>
+      <p id="winnerMembers" class="winner-members"></p>
+      <h2 id="winnerScore"></h2>
+      <p class="congrats">БАЯР ХҮРГЭЕ! 🎉</p>
+      <div id="confetti"></div>
+      <button class="main-btn" onclick="closeWinner()">Хаах</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
