@@ -1,32 +1,32 @@
 
 const teams = [
   {
-    name: "1-р баг",
+    name: "🐻 Мазаалай баавгай",
     members: ["Саруул", "Эгшиглэн", "Алтантулга", "Ариунболд", "Ичинхорол", "Өнөболд"],
     score: 0
   },
   {
-    name: "2-р баг",
+    name: "🐆 Цоохор ирвэс",
     members: ["Сувд-Эрдэнэ", "Бямбажаргал", "Амартүвшин", "Аялгуу", "Маргад", "Солонго"],
     score: 0
   },
   {
-    name: "3-р баг",
+    name: "🐎 Хулан",
     members: ["Номундарь", "Нандинцэцэг", "Амин-Эрдэнэ", "Амарбаясгалан", "Мөнхбаатар", "Хадбаатар"],
     score: 0
   },
   {
-    name: "4-р баг",
+    name: "🐏 Аргаль хонь",
     members: ["Мөнхтэмүүлэн", "Чинхүслэн", "Аминсүлд", "Гисэр", "Нарантунгалаг", "Хосжаргал"],
     score: 0
   },
   {
-    name: "5-р баг",
+    name: "🦌 Буга",
     members: ["Цэцэн-Үжин", "Ончбилэг", "Анхзаяа", "Дөлгөөн", "Оюуномин", "Хулан"],
     score: 0
   },
   {
-    name: "6-р баг",
+    name: "🦦 Булга",
     members: ["Батжаргал", "Батцэцэг", "Анхцэцэг", "Дөлгөөнмөрөн", "Саранцэцэг", "Эмүүжин"],
     score: 0
   }
@@ -61,7 +61,7 @@ const questions = [
   {
     category: "Улаан номын амьтад",
     question: "Монгол Улсын анхны Улаан номд хэдэн зүйл хөхтөн амьтан бүртгэгдсэн бэ?",
-    options: ["19 зүйл", "23 зүйл", "30 зүйл", "35 зүйл"],
+    options: ["19 зүйл", "35 зүйл", "30 зүйл", "23 зүйл"],
     correct: 1
   },
   {
@@ -72,13 +72,13 @@ const questions = [
   },
   {
     category: "Улаан номын амьтад",
-    question: "Янгир ямааг Монгол орны амьтдын Улаан дансанд хэдэн онд бүртгэсэн бэ?",
-    options: ["1987 он", "1997 он", "2006 он", "2013 он"],
+    question: "Хөхтөн амьтдын бусад сээр нуруутан амьтдаас ялгарах хамгийн гол шинж чанар юу вэ?",
+options: ["Зөвхөн усанд амьдардаг", "Өндөг дарж үрждэг", "Үр зулзагаа сүүгээрээ тэжээдэг", "хүйтэн цустай байдаг"],
     correct: 2
   },
   {
     category: "Монгол бичиг",
-    question: "ᠮᠠᠵᠠᠯᠠᠢ ᠪᠠᠪᠠᠭᠠᠢ гэдэг нь ямар амьтныг илэрхийлдэг вэ?",
+    question: "ᠮᠠᠵᠠᠯᠠᠢ ᠪᠠᠭᠠᠪᠠᠭᠠᠢ гэдэг нь ямар амьтныг илэрхийлдэг вэ?",
     options: ["Хүрэн баавгай", "Мазаалай баавгай", "Цагаан баавгай", "Хар баавгай"],
     correct: 1
   },
@@ -105,6 +105,49 @@ let currentQuestion = 0;
 let answered = false;
 let selectedTeam = 0;
 let quizFinished = false;
+
+// Өнгөний сэдэв сонгох
+const themeChoices = [
+  "candy-pink",
+  "rainbow",
+  "cute-cream",
+  "ocean-blue",
+  "nature-green",
+  "dreamy-purple"
+];
+
+function setTheme(theme) {
+  const selectedTheme = themeChoices.includes(theme) ? theme : "candy-pink";
+  document.body.dataset.theme = selectedTheme;
+
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    const isSelected = button.dataset.themeChoice === selectedTheme;
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+
+  try {
+    localStorage.setItem("quizBattleTheme", selectedTheme);
+  } catch (error) {
+    // Хөтчийн хадгалалт хаалттай байсан ч сонгосон өнгө энэ нээлттэй хуудсанд үйлчилнэ.
+  }
+}
+
+function initializeTheme() {
+  let savedTheme = "candy-pink";
+
+  try {
+    savedTheme = localStorage.getItem("quizBattleTheme") || savedTheme;
+  } catch (error) {
+    // Хадгалсан тохиргоо унших боломжгүй үед Candy Pink анхдагчаар сонгогдоно.
+  }
+
+  setTheme(savedTheme);
+}
+
+document.getElementById("themePicker").addEventListener("click", event => {
+  const button = event.target.closest("[data-theme-choice]");
+  if (button) setTheme(button.dataset.themeChoice);
+});
 
 // Багийн жагсаалт
 function renderTeams() {
@@ -327,6 +370,7 @@ function closeWinner() {
 }
 
 // Эхлүүлэх
+initializeTheme();
 renderTeams();
 renderRanking();
 renderQuestion();
